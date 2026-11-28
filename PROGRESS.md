@@ -1183,13 +1183,14 @@ The mentors said VLMs don't fit: the photos come with no text or metadata. We ag
     [-0.39, -0.10]).
   - **The numbers that shouldn't carry paleness nearly match the ones that should:** TabPFN 0.903 vs 0.917
     (-0.014 [-0.030, 0.001]), MLP 0.835 vs 0.863. "Weird" for both by the rule fixed before running.
-  - **Combinations:** TabPFN on redness alone 0.876, brightness alone 0.785, saturation alone 0.698, but brightness +
-    saturation (no redness) 0.895. Saturation alone makes even logistic regression jump (step 0.73 [0.26, 1.22]).
+  - **Combinations:** TabPFN on redness alone 0.876, brightness alone 0.785, saturation alone 0.698, and brightness +
+    saturation (no redness) 0.895. Brightness and saturation are paleness cues too (Stage 43), so that 0.895 is not a
+    trace sign by itself. Saturation alone makes even logistic regression jump (step 0.73 [0.26, 1.22]).
   - Logistic regression passes every check on brightness, the not-useful set, paleness and three of the combinations,
     but none of them beats the rule (best: redness + brightness, +0.018 [-0.014, 0.051]).
 - **Takeaways:** TabPFN is the best of four models at picking up what the 29 numbers carry, by about 0.05. What lifts
-  Ghana above the rule is in every color number, including the ones that shouldn't carry paleness, so it fits the
-  folder trace (F30) better than paleness. Age and sex don't change that.
+  Ghana above the rule is also in the numbers that shouldn't carry paleness (mostly green and blue, Stage 43), so it
+  fits the folder trace (F30) better than paleness. Age and sex don't change that.
 - **Run it yourself:** `python -m src.eyelid.model_vs_features` (~2.5 h on CPU). Report:
   [`reports/stage37_model_vs_features.md`](reports/stage37_model_vs_features.md).
 

@@ -917,8 +917,10 @@ Most of TabPFN's score is in the 29 numbers: the MLP gets 0.870, and TabPFN adds
 hospital held out). Logistic regression stays at the rule's level (0.680 vs 0.650), so the lift needs a flexible model,
 and every flexible-model score carries the trace. Age and sex help no model (TabPFN -0.001 [-0.009, 0.006], MLP
 -0.060 [-0.089, -0.031]). The numbers that shouldn't carry paleness nearly match the ones that should (TabPFN 0.903 vs
-0.917, -0.014 [-0.030, 0.001]), and brightness + saturation without any redness gives TabPFN 0.895. What lifts Ghana
-above the rule is in every color number, which fits the folder trace (Section 6.15) better than paleness.
+0.917, -0.014 [-0.030, 0.001]). Brightness + saturation without any redness gives TabPFN 0.895, but brightness and
+saturation are paleness cues themselves (Section 6.27), so that number is not a sign of the trace on its own. What
+lifts Ghana above the rule is also in the numbers that shouldn't carry paleness (mostly green and blue, Section 6.27),
+which fits the folder trace (Section 6.15) better than paleness.
 
 Run: `python -m src.eyelid.model_vs_features` (~2.5 h on CPU). Report:
 [`reports/stage37_model_vs_features.md`](../reports/stage37_model_vs_features.md).
