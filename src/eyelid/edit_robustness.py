@@ -12,8 +12,6 @@ import json
 import numpy as np
 import pandas as pd
 from PIL import Image
-from tabpfn import TabPFNClassifier
-from tabpfn.constants import ModelVersion
 
 from src.common.evaluate import auroc_change, summarize
 from src.common.io import ROOT, load_config, save_results
@@ -90,6 +88,10 @@ def fragile_edits(rows, model, cfg):
 
 
 def main():
+    # imported here, not at the top, so the tests (and CI, which skips TabPFN) run without it
+    from tabpfn import TabPFNClassifier
+    from tabpfn.constants import ModelVersion
+
     base, cfg, color_cfg = load_config("default"), load_config("edit_robustness"), load_config("color")
     jump_cfg, probe_cfg, ceiling_cfg = load_config("handling_check"), load_config("probe"), load_config("ceiling")
     seed, boot = base["seed"], base["bootstrap"]

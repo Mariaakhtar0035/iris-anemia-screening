@@ -9,8 +9,6 @@ Run from the repo root: python -m src.eyelid.hb_tabpfn
 """
 import numpy as np
 from sklearn.dummy import DummyRegressor
-from tabpfn import TabPFNRegressor
-from tabpfn.constants import ModelVersion
 
 from src.common.io import ROOT, load_config, save_results
 from src.common.metrics import auroc, bootstrap_ci
@@ -53,6 +51,10 @@ def locations(cfg, base, hb_cfg, seed):
 
 
 def main():
+    # imported here, not at the top, so the tests (and CI, which skips TabPFN) run without it
+    from tabpfn import TabPFNRegressor
+    from tabpfn.constants import ModelVersion
+
     base, cfg, hb_cfg = load_config("default"), load_config("hb_tabpfn"), load_config("hb_regression")
     seed, boot = base["seed"], base["bootstrap"]
     n_boot, ci = boot["n_resamples"], boot["ci"]

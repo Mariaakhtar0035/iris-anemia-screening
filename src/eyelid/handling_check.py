@@ -11,8 +11,6 @@ Run from the repo root: python -m src.eyelid.handling_check
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
-from tabpfn import TabPFNRegressor
-from tabpfn.constants import ModelVersion
 
 from src.common.evaluate import auroc_change, summarize
 from src.common.io import ROOT, load_config, save_results
@@ -214,6 +212,10 @@ def within_group_hb(make, X, hb, y, groups, cv, seed, n_boot, ci):
 # ---------- run ----------
 
 def main():
+    # imported here, not at the top, so the tests (and CI, which skips TabPFN) run without it
+    from tabpfn import TabPFNRegressor
+    from tabpfn.constants import ModelVersion
+
     base, cfg, color_cfg = load_config("default"), load_config("handling_check"), load_config("color")
     probe_cfg, ceiling_cfg, quality_cfg = load_config("probe"), load_config("ceiling"), load_config("quality")
     audit_cfg, reg_cfg = load_config("tabpfn_audit"), load_config("hb_tabpfn")["tabpfn"]

@@ -18,8 +18,6 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import train_test_split
-from tabpfn import TabPFNClassifier
-from tabpfn.constants import ModelVersion
 
 from src.common.evaluate import auroc_change, summarize
 from src.common.io import RESULTS, ROOT, load_config, save_results
@@ -71,6 +69,10 @@ def population_inputs(frames, color_cfg, probe_cfg, cfg):
 
 def ladder_models(color_cfg, probe_cfg, cfg, seed):
     """name -> (input kind, model factory), smallest to biggest. The rule and the fine-tuned ViT are added separately."""
+    # imported here, not at the top, so the tests (and CI, which skips TabPFN) run without it
+    from tabpfn import TabPFNClassifier
+    from tabpfn.constants import ModelVersion
+
     color = model_factories(color_cfg, seed)
     hgb, tab = cfg["hist_gradient_boosting"], cfg["tabpfn"]
     out = {"dummy": ("color", color["dummy"]),

@@ -10,8 +10,6 @@ models jump too, D which single color numbers jump.
 Run from the repo root: python -m src.eyelid.trace_free
 """
 import numpy as np
-from tabpfn import TabPFNRegressor
-from tabpfn.constants import ModelVersion
 
 from src.common.evaluate import auroc_change, summarize
 from src.common.io import ROOT, load_config, save_results
@@ -92,6 +90,10 @@ def answers(out, cfg, p_max):
 
 
 def main():
+    # imported here, not at the top, so the tests (and CI, which skips TabPFN) run without it
+    from tabpfn import TabPFNRegressor
+    from tabpfn.constants import ModelVersion
+
     base, cfg, color_cfg = load_config("default"), load_config("trace_free"), load_config("color")
     jump_cfg, hb_cfg, reg_cfg = load_config("handling_check"), load_config("hb_regression"), load_config("hb_tabpfn")["tabpfn"]
     probe_cfg, ceiling_cfg = load_config("probe"), load_config("ceiling")
