@@ -23,8 +23,8 @@ def pick(rows, **match):
 def main():
     audit, color, probe, rep = (load(n) for n in ("stage2_audit", "stage3_color", "stage4_probe", "replicate_cnn"))
     ed, vit = load("stage_eyes_defy_audit"), load("replicate_vit")
-    xd, s6, s7, s8, fus = (load(n) for n in ("stage5_cross_dataset", "stage6_survey_audit", "stage7_survey_baselines",
-                                              "stage8_survey_transfer", "fusion_simulation"))
+    xd, s6, s7, s8, fus = (load(n) for n in ("stage5_cross_dataset", "stage6_survey_audit", "six_question_baseline",
+                                              "zimbabwe_transfer", "fusion_simulation"))
     a = audit["results"]
     c3, c4 = color["results"], probe["results"]
     head = "cv_5x5_no_copies"
@@ -76,7 +76,7 @@ def main():
         + ", ".join(f"`{n}` {d['git']['commit'][:7]}" for n, d in
                     (("stage2_audit", audit), ("stage3_color", color), ("stage4_probe", probe), ("replicate_cnn", rep),
                      ("stage_eyes_defy_audit", ed), ("replicate_vit", vit), ("stage5_cross_dataset", xd),
-                     ("stage6_survey_audit", s6), ("stage7_survey_baselines", s7), ("stage8_survey_transfer", s8),
+                     ("stage6_survey_audit", s6), ("six_question_baseline", s7), ("zimbabwe_transfer", s8),
                      ("fusion_simulation", fus)) if d)
         + ".",
         "",
@@ -291,7 +291,7 @@ def main():
             f"{rc['logistic_regression/malawi']['mean_risk_before']['mean']:.1%} -> "
             f"{rc['logistic_regression/malawi']['mean_risk_after']['mean']:.1%} vs {rc['logistic_regression/malawi']['prevalence']:.1%}), "
             "but with so weak a signal its fitted slope is noisy and the Brier score does not improve. Gradient boosting "
-            "is overconfident everywhere and gains more from recalibration (see `reports/stage8_transfer.md`).",
+            "is overconfident everywhere and gains more from recalibration (see `reports/zimbabwe_transfer.md`).",
         ]
     if fus:
         rf = fus["results"]["rows"]

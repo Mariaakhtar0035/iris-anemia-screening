@@ -1,4 +1,4 @@
-"""Figures for the README, drawn from results/*.json.
+"""Figures for docs/image_analysis.md, drawn from results/*.json.
 
 Run from the repo root: python -m src.figures
 """

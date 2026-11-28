@@ -1,7 +1,7 @@
 # Progress: every strategy we tried, why, and what happened
 
 *Last updated 2026-11-18, branch `jaineel`. Written to present from: plain English, one block per strategy, each with
-why we tried it, what happened, and whether it worked. The full paper-style write-up is the [README](README.md); the
+why we tried it, what happened, and whether it worked. The full paper-style write-up is [docs/image_analysis.md](docs/image_analysis.md); the
 answers for the mentors are in [`reports/mentor_followup_eyelid.md`](reports/mentor_followup_eyelid.md).*
 
 ## Where we are
@@ -670,7 +670,7 @@ The mentors said VLMs don't fit: the photos come with no text or metadata. We ag
 - Across datasets the Hb scale shifts: Italy's estimates come out 2.9 g/dL too low.
 - A few local Hb values fix that average shift, but not the ranking.
 - Fingernail models don't carry between Ghana and Moscow (0.38-0.58).
-- Explained in [`HB_EXPERIMENTS_EXPLAINED.md`](HB_EXPERIMENTS_EXPLAINED.md). Reports regenerated at a clean commit:
+- Explained in [`docs/hb_experiments_explained.md`](docs/hb_experiments_explained.md). Reports regenerated at a clean commit:
   [`stage16`](reports/stage16_hb_regression.md) to [`stage19`](reports/stage19_nails_cross.md).
 
 ### F20. Age and sex next to the photo (Stage 20). Yes/no: no gain. Hb number in adults: helps.
@@ -1516,7 +1516,7 @@ The mentors said VLMs don't fit: the photos come with no text or metadata. We ag
 
 | What | File |
 |---|---|
-| Full paper-style write-up | [`README.md`](README.md) |
+| Full paper-style write-up | [`docs/image_analysis.md`](docs/image_analysis.md) |
 | Answers for the mentors | [`reports/mentor_followup_eyelid.md`](reports/mentor_followup_eyelid.md) |
 | The mentors' suggestions and the step log | [`docs/eyelid_followup.md`](docs/eyelid_followup.md) |
 | Draft paper section on the folder trace and the checks | [`docs/paper_section_trace.md`](docs/paper_section_trace.md) |

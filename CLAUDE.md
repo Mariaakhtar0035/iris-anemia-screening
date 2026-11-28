@@ -11,7 +11,7 @@ This is a student research project. The goal is a reproducible baseline we can e
 
 - Python 3.11 or newer. Use scikit-learn first and PyTorch only when it's needed. Keep the code simple and readable.
 - Never commit raw data. data/, results/, .venv and model weights go in .gitignore. DHS data can't be shared, so the repo stays private.
-- Work on the `jaineel` branch only. Never push to `main`.
+- Work on the `jaineel` branch only (eyelid work). Survey work lives on `maria-survey` and `maria`. Never push to `main` directly; changes reach `main` only through a reviewed pull request.
 - The GitHub repo is public until the owner makes it private. Before every push, `git ls-files data results graphify-out` must print nothing.
 - Don't download anything from the internet without asking me first. I place raw data in data/raw myself.
 - Never invent column names or variable codes. Inspect the real files and the data dictionary first, then tell me what you found.
@@ -31,16 +31,17 @@ anemia-screening/
   CLAUDE.md
   README.md
   requirements.txt
-  configs/
-  data/raw/cp_anemic/
-  data/raw/eyes_defy/
-  data/raw/dhs/zimbabwe/, malawi/, zambia/
-  data/processed/
-  src/common/   metrics.py, splits.py, io.py
-  src/eyelid/   audit.py, roi.py, color_features.py, train_color.py, embed.py, train_probe.py, cross_dataset.py
-  src/survey/   audit.py, build_dataset.py, train_baselines.py, transfer.py
+  configs/      one YAML per analysis; default.yaml holds the seed, bootstrap and the CP-AnemiC cutoff
+  data/raw/cp_anemic/, eyes_defy/, ...         (never committed)
+  data/raw/dhs/zimbabwe/, malawi/, zambia/     (never committed)
+  data/processed/                               (never committed)
+  src/common/   metrics.py, splits.py, io.py, evaluate.py, report.py
+  src/eyelid/   image pipeline: audit.py, roi.py, color_features.py, train_color.py, embed.py, train_probe.py, ...
+  src/survey/   see src/survey/__init__.py for every script, its role and the run order
   tests/
-  results/
+  docs/         long write-ups (image side, survey side, paper section)
+  reports/      README.md is the reading order
+  results/                                      (never committed)
 ```
 
 # Anemia definitions

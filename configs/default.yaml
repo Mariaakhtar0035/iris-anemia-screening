@@ -1,10 +1,13 @@
+# Shared by every stage.
 seed: 42
 
 bootstrap:
   n_resamples: 2000
   ci: 0.95
 
-# g/dL. Adult WHO cutoffs get added at the Eyes-Defy stage, once we know whether sex is recorded.
+# g/dL, CP-AnemiC (Ghana children). Eyes-Defy adult cutoffs (WHO, by sex) are in configs/cross_dataset.yaml.
+# Survey cutoffs: configs/survey.yaml (six-question baseline and transfer), configs/feature_selection.yaml
+# (Zimbabwe analysis) and configs/countries.yaml (three-country analysis).
 anemia_cutoff_g_dl:
   child_6_59_months: 11.0
 

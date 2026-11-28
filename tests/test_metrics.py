@@ -7,9 +7,9 @@ from src.common.metrics import (
     auroc,
     bootstrap_ci,
     brier,
-    pr_auc,
     calibration_intercept,
     calibration_slope,
+    pr_auc,
     recall_at_top_fraction,
     sensitivity_at_specificity,
 )
@@ -150,4 +150,16 @@ def test_auroc_change_is_paired():
     same = auroc_change(y, perfect, perfect, 200, 0.95, 0)
     assert same["estimate"] == same["lo"] == same["hi"] == 0.0  # same photos in every resample, so no noise
     better = auroc_change(y, np.vstack([perfect, perfect]), flat, 200, 0.95, 0)  # repeats are averaged
+    assert better["estimate"] == better["lo"] == 0.5
+
+
+def test_paired_gain_is_paired():
+    from src.common.evaluate import paired_gain
+    y = np.array([0, 0, 0, 1, 1, 1] * 5)
+    villages = np.repeat(np.arange(10), 3)
+    perfect, flat = y + 0.1 * np.arange(len(y)) / len(y), np.zeros(len(y))
+    boot = {"n_resamples": 200, "ci": 0.95}
+    same = paired_gain(y, perfect, perfect, villages, boot, 0)
+    assert same["estimate"] == same["lo"] == same["hi"] == 0.0  # same women in every resample, so no noise
+    better = paired_gain(y, perfect, flat, villages, boot, 0)
     assert better["estimate"] == better["lo"] == 0.5

@@ -1,15 +1,16 @@
-"""Out-of-fold scoring and the standard metric summary with bootstrap intervals."""
+"""Out-of-fold scoring, the standard metric summary with bootstrap intervals, and paired AUROC differences."""
 from functools import partial
 
 import numpy as np
 
 from src.common.metrics import auroc, bootstrap_ci, pr_auc, sensitivity_at_specificity
 
-IMAGE_METRICS = {
+BASE_METRICS = {
     "auroc": auroc,
     "pr_auc": pr_auc,
     "sens_at_90_spec": partial(sensitivity_at_specificity, spec=0.90),
 }
+IMAGE_METRICS = BASE_METRICS  # the name the image scripts use
 
 
 def oof_scores(make_model, X, y, folds):
@@ -23,7 +24,7 @@ def oof_scores(make_model, X, y, folds):
     return scores
 
 
-def summarize(y, scores, n_resamples, ci, seed, groups=None, metrics=IMAGE_METRICS):
+def summarize(y, scores, n_resamples, ci, seed, groups=None, metrics=BASE_METRICS):
     """Metrics on the per-row score averaged over repeats, each with a bootstrap CI.
 
     Every row's score only ever comes from models that never saw that row, so the average stays out-of-fold.
@@ -42,3 +43,11 @@ def auroc_change(y, scores, reference, n_resamples, ci, seed):
     Each may be (n,) or (n_repeats, n); repeats are averaged as in summarize."""
     packed = np.column_stack([np.atleast_2d(reference).mean(0), np.atleast_2d(scores).mean(0)])
     return bootstrap_ci(lambda yy, ss: auroc(yy, ss[:, 1]) - auroc(yy, ss[:, 0]), y, packed, n_resamples, ci, seed=seed)
+
+
+def paired_gain(y, score, reference, groups, boot, seed):
+    """AUROC(score) minus AUROC(reference) on the same women, with a CI from a bootstrap that resamples whole villages
+    (groups) and scores both models on each resample. boot: {"n_resamples": ..., "ci": ...}."""
+    packed = np.column_stack([reference, score])
+    return bootstrap_ci(lambda yy, ss: auroc(yy, ss[:, 1]) - auroc(yy, ss[:, 0]), y, packed,
+                        boot["n_resamples"], boot["ci"], groups, seed)

@@ -1,4 +1,4 @@
-"""CP-AnemiC subsets. The audit found far fewer distinct photos than rows (see README).
+"""CP-AnemiC subsets. The audit found far fewer distinct photos than rows (see docs/image_analysis.md).
 
 photo_group joins byte-identical copies and near-duplicates (same photo re-saved or re-cropped)."""
 import pandas as pd

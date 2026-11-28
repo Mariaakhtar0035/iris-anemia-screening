@@ -1,5 +1,7 @@
 """Stage 8: fit on all of Zimbabwe, score Malawi and Zambia untouched, then test Platt recalibration on 200 local women.
 
+Role: main result, Stage 8 (Zimbabwe model scored on Malawi and Zambia).
+
 Run from the repo root: python -m src.survey.transfer
 """
 import matplotlib
@@ -13,11 +15,17 @@ from sklearn.linear_model import LogisticRegression
 from src.common.evaluate import summarize
 from src.common.io import ROOT, load_config, save_results
 from src.common.metrics import brier, calibration_intercept, calibration_slope
+from src.common.report import markdown_table
 from src.common.splits import repeated_stratified_grouped
-from src.eyelid.report import markdown_table
 from src.survey.build_dataset import load
-from src.survey.train_baselines import (FIGURES, SURVEY_COLUMNS, feature_frame, make_model, oof_pipeline_scores,
-                                        survey_metrics)
+from src.survey.train_baselines import (
+    FIGURES,
+    SURVEY_COLUMNS,
+    feature_frame,
+    make_model,
+    oof_pipeline_scores,
+    survey_metrics,
+)
 
 CALIBRATION = {"cal_slope": calibration_slope, "cal_intercept": calibration_intercept}
 COLUMNS = {**SURVEY_COLUMNS, "cal_slope": "Cal. slope", "cal_intercept": "Cal. intercept"}
@@ -97,7 +105,7 @@ def main():
     np.atleast_1d(axes)[0].legend(fontsize=8)
     fig.suptitle(f"Calibration: trained on {train_name}, scored on each country")
     fig.tight_layout()
-    fig.savefig(FIGURES / "survey_transfer_calibration.png", dpi=150)
+    fig.savefig(FIGURES / "zimbabwe_transfer_calibration.png", dpi=150)
 
     rc = cfg["recalibration"]
     recal_lines = [f"| {key} | {r['prevalence']:.1%} | {r['mean_risk_before']['mean']:.1%} | {r['mean_risk_after']['mean']:.1%} | "
@@ -119,11 +127,11 @@ def main():
         "change, because recalibration keeps the order.\n\n"
         "| model / country | prevalence | mean predicted risk before | after | Brier before | Brier after | intercept before -> after | slope before -> after |\n"
         "|---|---|---|---|---|---|---|---|\n" + "\n".join(recal_lines)
-        + "\n\n![Transfer calibration](figures/survey_transfer_calibration.png)\n"
+        + "\n\n![Transfer calibration](figures/zimbabwe_transfer_calibration.png)\n"
     )
-    (ROOT / "reports" / "stage8_transfer.md").write_text(text)
+    (ROOT / "reports" / "zimbabwe_transfer.md").write_text(text)
     print(text)
-    save_results("stage8_survey_transfer", {"rows": rows, "recalibration": recal}, {"default": base, "survey": cfg})
+    save_results("zimbabwe_transfer", {"rows": rows, "recalibration": recal}, {"default": base, "survey": cfg})
 
 
 if __name__ == "__main__":

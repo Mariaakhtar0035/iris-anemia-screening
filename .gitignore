@@ -224,6 +224,8 @@ __marimo__/
 data/
 results/
 graphify-out/
+/data
+/results
 *.pt
 *.pth
 *.ckpt

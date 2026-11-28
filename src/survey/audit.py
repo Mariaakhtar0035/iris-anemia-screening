@@ -1,11 +1,13 @@
 """Audit the DHS Individual Recodes: variables, missing shares, anemia prevalence, and coding differences between countries.
 
+Role: setup check. Lists each DHS file's variables and coding differences; produces no reported number.
+
 Run from the repo root: python -m src.survey.audit
 """
 import pyreadstat
 
 from src.common.io import ROOT, load_config, save_results
-from src.eyelid.audit import section
+from src.common.report import section
 from src.survey.build_dataset import clean, read_raw
 
 
@@ -75,7 +77,7 @@ def main():
                 unseen.setdefault(country, {})[col] = new
                 print(f"{country} {col}: categories absent from {train}'s tested women (share of tested): {new}")
 
-    save_results("stage6_survey_audit", {"countries": facts, "coding_differences": differences,
+    save_results("survey_audit", {"countries": facts, "coding_differences": differences,
                                           "categories_unseen_in_train": unseen}, {"survey": cfg})
 
 

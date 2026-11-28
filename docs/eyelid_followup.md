@@ -212,7 +212,7 @@ While running Step 2 we found two problems in Eyes-Defy Italy. Neither was repor
 ### Step 6: write-up for the mentors
 - `reports/mentor_followup_eyelid.md`: one section per suggestion, with what we did, the numbers and a plain answer,
   plus our questions for the mentors.
-- README Part III (Section 6) summarizes Stages 9-11 and the clinical view.
+- docs/image_analysis.md Part III (Section 6) summarizes Stages 9-11 and the clinical view.
 
 ### Step 7: more data (M9, M12)
 - **Why:** the mentors suggested more countries (each with its own shortcut) and fingernail or palm datasets with
