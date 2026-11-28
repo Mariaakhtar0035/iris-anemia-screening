@@ -18,8 +18,8 @@ from sklearn.preprocessing import OneHotEncoder
 
 from src.common.evaluate import summarize
 from src.common.io import ROOT, load_config, save_results
-from src.common.splits import repeated_stratified
 from src.common.metrics import bootstrap_ci
+from src.common.splits import repeated_stratified
 from src.eyelid.ceiling import ladder_models
 from src.eyelid.color_features import color_features, image_properties
 from src.eyelid.cross_dataset import load_eyes_defy

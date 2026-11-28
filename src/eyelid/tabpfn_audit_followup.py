@@ -108,7 +108,6 @@ def main():
 
 
 def write_report(path, cfg, out):
-    ref = out["reference"]["auroc"]["estimate"]
     tight = "\n".join(f"| <= {r['bits']} bits | {r['pairs']} | {r['same_label']:.2f} (random pairs "
                       f"{r['same_label_random_pairs']:.2f}) | {r['same_hospital']:.2f} | {fmt(r['auroc'])} | "
                       f"{fmt(r['vs_reference'])} |" for r in out["tight"])

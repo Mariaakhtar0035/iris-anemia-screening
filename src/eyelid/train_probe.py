@@ -4,7 +4,6 @@ Run from the repo root: python -m src.eyelid.train_probe  (computes embeddings f
 """
 import json
 
-import numpy as np
 from sklearn.linear_model import LogisticRegressionCV
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline

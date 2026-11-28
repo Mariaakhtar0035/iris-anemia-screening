@@ -88,6 +88,7 @@ def test_fair_lr_without_penalty_matches_sklearn():
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
+
     from src.eyelid.debias import FairLogisticRegression
     rng = np.random.default_rng(1)
     X = rng.normal(size=(200, 4))

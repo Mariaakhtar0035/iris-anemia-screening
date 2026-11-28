@@ -3,8 +3,16 @@ import pytest
 
 from src.common.metrics import auroc
 from src.eyelid.handling_check import RULE
-from src.eyelid.trace_split import (answers, normal_scores, planted, real_share, recovery, split, step_at_cutoff,
-                                    trace_free)
+from src.eyelid.trace_split import (
+    answers,
+    normal_scores,
+    planted,
+    real_share,
+    recovery,
+    split,
+    step_at_cutoff,
+    trace_free,
+)
 
 
 def toy(n=4000, step=0.0, seed=0):

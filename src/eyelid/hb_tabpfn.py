@@ -14,7 +14,15 @@ from src.common.io import ROOT, load_config, save_results
 from src.common.metrics import auroc, bootstrap_ci
 from src.common.splits import leave_one_group_out, repeated_stratified
 from src.eyelid.ceiling import population_frames, population_inputs
-from src.eyelid.hb_regression import load_moscow, mae, oof_regression, regressors, sens_at_cutoff, spec_at_cutoff, within_1
+from src.eyelid.hb_regression import (
+    load_moscow,
+    mae,
+    oof_regression,
+    regressors,
+    sens_at_cutoff,
+    spec_at_cutoff,
+    within_1,
+)
 from src.eyelid.metadata import BOTH, NAMES, PHOTO, age_sex, mae_change
 from src.eyelid.report import fmt, markdown_table
 from src.eyelid.train_color import _short_commit

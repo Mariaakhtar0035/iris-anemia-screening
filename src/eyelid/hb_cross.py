@@ -22,8 +22,15 @@ from src.common.io import ROOT, load_config, save_results
 from src.common.metrics import auroc, bootstrap_ci
 from src.eyelid.color_features import feature_table
 from src.eyelid.dataset import load_cp_anemic
-from src.eyelid.hb_regression import (CLASS_METRICS, classifiers, mae, regressors, sens_at_cutoff, spec_at_cutoff,
-                                      within_1)
+from src.eyelid.hb_regression import (
+    CLASS_METRICS,
+    classifiers,
+    mae,
+    regressors,
+    sens_at_cutoff,
+    spec_at_cutoff,
+    within_1,
+)
 from src.eyelid.report import markdown_table
 from src.eyelid.train_color import _short_commit
 

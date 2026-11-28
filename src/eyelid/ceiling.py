@@ -23,6 +23,7 @@ from src.common.evaluate import auroc_change, summarize
 from src.common.io import RESULTS, ROOT, load_config, save_results
 from src.common.metrics import auroc
 from src.common.splits import repeated_stratified
+from src.eyelid import visionfm
 from src.eyelid.color_features import feature_table, image_properties
 from src.eyelid.cross_dataset import eyes_defy_embeddings, inputs, load_eyes_defy
 from src.eyelid.dataset import load_cp_anemic
@@ -30,7 +31,6 @@ from src.eyelid.embed import load_embeddings
 from src.eyelid.report import markdown_table
 from src.eyelid.train_color import model_factories
 from src.eyelid.train_probe import probe_factory
-from src.eyelid import visionfm
 
 FIGURES = ROOT / "reports" / "figures"
 PROBE_SET = "cls_and_patch_mean"

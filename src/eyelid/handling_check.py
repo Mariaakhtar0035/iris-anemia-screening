@@ -9,7 +9,6 @@ eyelid test photos. Settings and the answers, fixed before running, in configs/h
 Run from the repo root: python -m src.eyelid.handling_check
 """
 import numpy as np
-import pandas as pd
 from scipy.stats import rankdata
 
 from src.common.evaluate import auroc_change, summarize
