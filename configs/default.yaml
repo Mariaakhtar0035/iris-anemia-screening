@@ -1,9 +1,17 @@
-# Shared by every survey stage.
+# Shared by every stage.
 seed: 42
 
 bootstrap:
   n_resamples: 2000
   ci: 0.95
 
-# Anemia cutoffs are stated per stage: configs/survey.yaml (Stages 7-8), configs/feature_selection.yaml (Stage 29)
-# and configs/countries.yaml (Stage 30).
+# g/dL, CP-AnemiC (Ghana children). Eyes-Defy adult cutoffs (WHO, by sex) are in configs/cross_dataset.yaml.
+# Survey cutoffs: configs/survey.yaml (six-question baseline and transfer), configs/feature_selection.yaml
+# (Zimbabwe analysis) and configs/countries.yaml (three-country analysis).
+anemia_cutoff_g_dl:
+  child_6_59_months: 11.0
+
+# Images count as the same photo (re-saved or slightly re-cropped) when both hold. Checked by eye in Stage 3.
+cp_anemic_near_duplicate:
+  dhash_max_bits: 20    # of 256 bits, 16x16 difference hash
+  max_size_diff: 0.05   # width and height within 5%

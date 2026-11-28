@@ -2,7 +2,7 @@
 # Blocks are in the order they were written; each pre-registered block keeps the date it was written, before its
 # results were seen. Do not move or edit a dated block after its run: add a new one.
 #
-#   Part                                    Block(s)                                    README
+#   Part                                    Block(s)                                    docs/survey_analysis.md
 #   1. Cleaning and the locked test         country ... category_min_labelled_share     3.1
 #   2. Single-question screen, repeat rule  screening                                   3.1
 #   3. Models and selection methods         models, final_test                          3.3

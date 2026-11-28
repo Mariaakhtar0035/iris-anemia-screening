@@ -2,6 +2,8 @@
 # A step is NOT rerun just because an earlier file changed: that could start hours of work, or score a locked test
 # again, by accident. To redo a step, delete its results file (or run its script directly).
 #
+# "README x.y" below means Section x.y of docs/survey_analysis.md.
+#
 #   make test        unit tests (no data needed)
 #   make baseline      Stage 7  (README 3.2)
 #   make transfer      Stage 8  (README 3.5a)

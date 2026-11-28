@@ -1,6 +1,6 @@
 """Severity curve: does the survey model pick out women better as their anemia gets more severe?
 
-Role: supporting figure for README 3.4. Uses saved predictions only; no model is fit.
+Role: supporting figure for docs/survey_analysis.md 3.4. Uses saved predictions only; no model is fit.
 
 Settings in configs/countries.yaml (`severity_curve`), written before running. For each country, the Hb ranking on all
 questions (Stage 30, village split, out-of-fold on the building villages, averaged over the 5 repeats) gives each woman a
