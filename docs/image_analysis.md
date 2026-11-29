@@ -1107,7 +1107,7 @@ Run: `python -m src.eyelid.three_cues` (~1 h on CPU). Report:
 - **The jump test has little power on small sets.** It caught 3 of 11 planted folder traces on India (95 adults) and 0 of 2 on Italy (122), so their pass in Section 6.15 is weak; Moscow (250) is better tested (7 of 11).
 - **Italy is confounded by photo batch.** Its anemic patients were almost all photographed in the first 31 folders, so Italian scores mostly measure the batch; we report the early batch alone (31 photos) as the fairer check.
 - **The fine-tuned ViT, VisionFM and DINOv2 have one seed each**, so their CIs come from the bootstrap only, not from seed variation.
-- **The Chemhaka et al. comparison was done by the survey side** and is not in this branch.
+- **The Chemhaka et al. comparison** is on the survey side: [survey_analysis.md, Section 3.9](survey_analysis.md#39-comparison-with-chemhaka-et-al-1).
 
 ## 10. Reproducing
 
@@ -1233,7 +1233,7 @@ Settings (seeds, cutoffs, hyperparameters) live in `configs/*.yaml`. Every run s
 | Cross-dataset eyelid test | done |
 | Survey model on Zimbabwe, transfer to Malawi and Zambia | done |
 | Fusion simulation | done |
-| Comparison with Chemhaka et al. [4] | done by the survey side |
+| Comparison with Chemhaka et al. [4] | done (survey side): [survey_analysis.md, Section 3.9](survey_analysis.md#39-comparison-with-chemhaka-et-al-1) |
 | Part III: the mentors' eyelid advice (ceiling, populations, debiasing, clinical view) | done; answers in `reports/mentor_followup_eyelid.md` |
 | Fingernails under fixed lighting (Section 6.6) | done |
 | Fingernail color correction: white board, skin (Section 6.6) | done |

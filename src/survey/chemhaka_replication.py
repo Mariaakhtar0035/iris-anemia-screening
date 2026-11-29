@@ -207,6 +207,19 @@ def main():
                      **{n: bootstrap_ci(f, ys[te], s, boot["n_resamples"], boot["ci"], None, seed)
                         for n, f in mets.items()}})
         print(f"A  {kind}: AUROC {rows[-1]['auroc']['estimate']:.3f}", flush=True)
+    # Follow-up, NOT pre-registered (added 2026-11-29 after seeing pipeline A): do the synthetic test rows give
+    # themselves away? SMOTE interpolates label codes, so most synthetic rows carry values no real woman can have.
+    syn = te >= len(y)
+    fake = np.abs(Xs[len(y):] - np.round(Xs[len(y):])) > 1e-9
+    followup = {"synthetic_rows_with_non_whole_value": float(fake.any(axis=1).mean()), "models": {}}
+    for kind in ("logistic_regression", "random_forest"):
+        s, yt = a_scores[kind], ys[te]
+        followup["models"][kind] = {
+            "auroc_all_test_rows": float(auroc(yt, s)),
+            "auroc_real_test_rows_only": bootstrap_ci(auroc, yt[~syn], s[~syn], boot["n_resamples"], boot["ci"],
+                                                      None, seed),
+            "mean_score_synthetic": float(s[syn].mean()), "mean_score_real_anemic": float(s[~syn][yt[~syn] == 1].mean()),
+            "mean_score_real_not_anemic": float(s[~syn][yt[~syn] == 0].mean())}
     spread = {}
     for kind in ("knn", "decision_tree", "random_forest"):
         per = []
@@ -247,12 +260,13 @@ def main():
             "anemic_share": float(y.mean()), "smote_rows_added": int(len(ys) - len(y)),
             "test_rows_A": int(len(te)), "synthetic_rows_in_test_A": synthetic_in_test,
             "paper": {"women": 5412, "anemic_share": 0.241, "rf_auc": PAPER_AUC, "table4": PAPER}}
-    path = save_results("chemhaka_replication", {"info": info, "rows": rows, "spread_A": spread, "gains": gains},
+    path = save_results("chemhaka_replication", {"info": info, "rows": rows, "spread_A": spread, "gains": gains,
+                                                    "followup_not_preregistered": followup},
                         {"default": base, "chemhaka_replication": cfg})
-    write_report(path, info, rows, spread, gains, cfg)
+    write_report(path, info, rows, spread, gains, followup)
 
 
-def write_report(path, info, rows, spread, gains, cfg):
+def write_report(path, info, rows, spread, gains, followup):
     c = lambda d: f"{d['estimate']:.3f} [{d['lo']:.3f}, {d['hi']:.3f}]"
     g = lambda d: f"{d['estimate']:+.3f} [{d['lo']:+.3f}, {d['hi']:+.3f}]"
     get = lambda p, m: next(r for r in rows if r["pipeline"] == p and r["model"] == m)
@@ -298,6 +312,19 @@ def write_report(path, info, rows, spread, gains, cfg):
         "",
         "Spread of pipeline A over 5 SMOTE and split seeds (AUROC mean, SD): " + "; ".join(
             f"{NAMES[kk]} {v['mean']:.3f} ({v['sd']:.3f})" for kk, v in spread.items()) + ".",
+        "",
+        "## Follow-up (not pre-registered): why pipeline A scores high",
+        "",
+        "Added on 2026-11-29 after seeing pipeline A, so it explains the result rather than testing it. SMOTE "
+        "interpolates between label codes, so a synthetic woman can have, say, education 1.4, which no real woman has. "
+        f"{followup['synthetic_rows_with_non_whole_value']:.0%} of the synthetic rows have at least one such value, and "
+        "every synthetic row is anemic, so in pipeline A a model can score well by spotting synthetic rows.",
+        "",
+        "| model (pipeline A) | AUROC, all test rows | AUROC, real test women only | mean score: synthetic | "
+        "real anemic | real not anemic |", "|---|---|---|---|---|---|",
+        *[f"| {NAMES[kk]} | {v['auroc_all_test_rows']:.3f} | {c(v['auroc_real_test_rows_only'])} | "
+          f"{v['mean_score_synthetic']:.2f} | {v['mean_score_real_anemic']:.2f} | {v['mean_score_real_not_anemic']:.2f} |"
+          for kk, v in followup["models"].items()],
         "",
         "## The paper's Table 4, side by side (threshold 0.5)",
         "",

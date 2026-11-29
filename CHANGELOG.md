@@ -18,6 +18,7 @@ the Zimbabwe work; "Stage 30" the three-country work; "Stage 31" the covariates.
 | 30 | 2026-11-23/24 | Malawi and Zambia cleaning; each country on its own; random vs village split; calibration | 3.1, 3.4, 3.5b-c, 3.6 |
 | severity curve | 2026-11-24 | AUROC against stricter and stricter Hb cutoffs | 3.4 |
 | 31 | 2026-11-24 | village geospatial covariates (malaria, bed nets, rainfall, travel time, night lights), Zimbabwe, Malawi and Zambia | 3.7 |
+| Chemhaka replication | 2026-11-29 | the published random forest as described (SMOTE before the split) and done correctly | 3.9 |
 
 ## Old name to new name (file stems; the extension is unchanged)
 

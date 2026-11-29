@@ -149,4 +149,5 @@ The other countries' moderate-or-severe results are in [three_country_comparison
 | [zimbabwe_hb_sources.md](zimbabwe_hb_sources.md) | where the Hb ranking's gain comes from; tests saved per 100 women |
 | [zimbabwe_hb_vs_class.md](zimbabwe_hb_vs_class.md) | predicting Hb vs. yes/no; what the model leans on; budget curves |
 | [zimbabwe_exploratory.md](zimbabwe_exploratory.md) | four pre-registered exploratory variants (none is a headline) |
+| [chemhaka_replication.md](chemhaka_replication.md) | does the published survey model (Chemhaka et al. 2025) hold up when SMOTE is kept out of the test set? |
 | [covariates.md](covariates.md) | do village covariates (malaria, bed nets, rainfall, travel time, night lights) add anything? Zimbabwe, Malawi, Zambia |

@@ -353,6 +353,38 @@ These back up the parts above. None of them changes a headline.
 What was done when, and the old stage numbers ("Stage 29" and so on) with their old file names, are in
 [CHANGELOG.md](../CHANGELOG.md).
 
+### 3.9 Comparison with Chemhaka et al. [1]
+
+Chemhaka et al. [1] report a random forest AUC of 0.815 on the same Zimbabwe 2015 survey. As described in their paper,
+SMOTE balancing was applied to the dataset before an 80/20 split of women, so synthetic anemic women end up in the test
+set. The paper does not discuss this. We ran their pipeline as described and then the same model evaluated on real
+women only (`src/survey/chemhaka_replication.py`; building villages only, comparisons written down before running).
+
+| Random forest, their 8 features | AUROC |
+|---|---|
+| Paper (reported) | 0.815 |
+| Their pipeline as described: SMOTE on all rows, then the 80/20 split | 0.813 [0.791, 0.834] |
+| SMOTE inside training folds only, scored on real women | 0.546 [0.528, 0.565] |
+| No SMOTE | 0.549 [0.530, 0.568] |
+| SMOTE inside training folds, village split | 0.545 [0.527, 0.563] |
+| *Baselines on real women:* province share (rule) | 0.567 [0.545, 0.588] |
+| *Baselines on real women:* logistic regression, same 8 features | 0.609 [0.590, 0.628] |
+
+- **Their pipeline reproduces their numbers:** AUROC 0.813 vs 0.815, and their Table 4 too (random forest accuracy
+  0.738 vs 0.74, MCC 0.478 vs 0.48).
+- **SMOTE before the split adds +0.267 [+0.240, +0.294]** to the AUROC. Done inside the training folds, SMOTE changes
+  nothing (-0.002 [-0.006, +0.001]).
+- **On real women their random forest scores 0.546,** below the province rule (0.567) and below a logistic regression
+  on the same 8 features (0.609, in line with our own models).
+- **Why (a follow-up, not decided in advance):** SMOTE averages label codes, so 84% of synthetic women have values no
+  real woman has (education 1.4, say), and all of them are anemic. The model learns to spot them. Scored on the real
+  women in the same test set, the as-described random forest drops to 0.596 [0.558, 0.634].
+- **Caveats:** our sample (5,363 women, 26.5% anemic) is close to theirs (5,412, 24.1% weighted) but not identical;
+  SMOTE is our own implementation of the standard method and the models use default settings (the paper reports none).
+  We can say their pipeline *as described* reproduces their numbers, not that it is exactly what they ran.
+
+Full tables: [reports/chemhaka_replication.md](../reports/chemhaka_replication.md).
+
 ## 4. What it means
 
 - **The survey answers are a weak but portable screen.** It is the same strength in three countries and across 9 years.
@@ -391,7 +423,6 @@ What was done when, and the old stage numbers ("Stage 29" and so on) with their 
 - **Cross-sectional data.** These are associations, not causes.
 - **Moderate or severe uses one cutoff (< 10.0 g/dL) for everyone.** It is stricter than WHO 2011 for non-pregnant women.
 - **Malawi's missing wealth index** (408 women) is filled in inside the models.
-- **The comparison with Chemhaka et al. [1]** was done by another team member and is not in this branch.
 
 ## 7. Reproducing
 
