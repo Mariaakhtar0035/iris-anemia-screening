@@ -1,0 +1,63 @@
+# Replication of Chemhaka et al. 2025 (Discover Public Health 22:142, doi:10.1186/s12982-025-00524-7).
+# Written 2026-11-29 BEFORE anything was run; not to be changed after seeing results.
+#
+# Question: how much of the paper's random forest AUC (0.815) comes from how it was evaluated? As described (Sections
+# 2.5 and 3.4), SMOTE balanced "the dataset" before "the study split the dataset into training and testing sets using the
+# ratio of 80% and 20%", and the reported accuracy, precision and balanced accuracy match a class-balanced test set.
+# The paper does not say SMOTE was limited to the training set; we follow the order as written.
+#
+# Data: Zimbabwe 2015 (ZWIR72FL). BUILDING villages only: the locked test (Zimbabwe analysis) is spent and is not touched,
+# even for a replication. Every code below was checked against the file's labels on 2026-11-29.
+file: data/raw/dhs/zimbabwe/ZWIR72DT/ZWIR72FL.DTA
+locked_villages_from: data/processed/zimbabwe_clean.parquet   # columns cluster, locked_test
+
+# Sample (the paper's 6,132 -> 5,412 could not be reproduced; it does not say how it was built). Ours: women with an Hb
+# result, at least one birth (the paper's 21 candidate variables include parity and age at first birth, which exist only
+# for women with a birth), a valid BMI and a known occupation. The size is reported next to the paper's.
+sample:
+  require_birth: v212        # age at first birth; missing = no birth
+  bmi_invalid_from: 9998     # v445 9998 = flagged
+  occupation_missing: [98]   # v717 98 = don't know
+
+# Outcome: DHS v457 1-3 = anemic (adjusted Hb < 12.0 g/dL, or < 11.0 g/dL if pregnant), as in the paper (Section 2.3.1).
+anemic_levels: [1, 2, 3]
+
+# The paper's 8 features (Section 2.5 and Table 3), label-encoded as in the paper. Groups follow the paper's tables.
+features:
+  age:                       {code: v013, groups: {0: [1, 2], 1: [3, 4], 2: [5, 6, 7]}}        # 15-24, 25-34, 35-49
+  married:                   {code: v502, groups: {0: [0, 2], 1: [1]}}                          # not in union, married
+  education:                 {code: v106, groups: {0: [0, 1], 1: [2], 2: [3]}}                  # primary/less, secondary, higher
+  wealth:                    {code: v190, groups: {0: [1, 2], 1: [3], 2: [4, 5]}}               # poor, middle, rich
+  # unemployed; agricultural/manual; sales/services; professional/technical/clerical; other. Our reading of the paper's
+  # five groups: "household and domestic" (6) goes to other.
+  occupation:                {code: v717, groups: {0: [0], 1: [4, 5, 8, 9], 2: [3, 7], 3: [1, 2], 4: [6, 96]}}
+  modern_contraception:      {code: v313, groups: {0: [0, 1, 2], 1: [3]}}
+  bmi:                       {code: v445, cuts: [1850, 2500]}                                   # <18.5, 18.5-24.99, >=25 (v445 = BMI x 100)
+  province:                  {code: v024}                                                       # 10 provinces, codes as in the file
+cluster: v001
+
+# SMOTE written in src/survey/chemhaka_replication.py (no extra package): the minority class is oversampled to the size
+# of the majority class by interpolating between a random minority row and one of its k nearest minority neighbours.
+smote:
+  k_neighbors: 5
+
+# Models: the paper's three with scikit-learn defaults (the paper reports no hyperparameters), plus our baselines.
+models: [dummy, province_share, logistic_regression, knn, decision_tree, random_forest]
+
+# Pipelines.
+#   A   as described: SMOTE on all rows, then a stratified random 80/20 split; scored on the (balanced) 20%.
+#       Also repeated over 5 split seeds to show the spread.
+#   A2  as described, then StratifiedKFold (5 folds) on the SMOTE-balanced rows (the paper's Figs. 5-7).
+#   B   fixed: SMOTE inside each training fold only; repeated stratified 5 x 5 over women; scored on real women.
+#   C   no SMOTE; the same folds as B.
+#   D   our standard: SMOTE inside training folds; village split (StratifiedGroupKFold by v001, 5 x 5).
+test_fraction: 0.20
+n_splits: 5
+n_repeats: 5
+threshold: 0.5            # for the paper's Table 4 metrics (accuracy, precision, recall, F1, balanced accuracy, MCC)
+
+# Pre-registered comparisons, random forest, AUROC:
+#   A - B   inflation from SMOTE before the split (unpaired: different test sets; independent bootstraps)
+#   B - C   does SMOTE help once done correctly (paired, same women, village bootstrap)
+#   B - D   effect of the village split (paired, same women, village bootstrap)
+# CIs: bootstrap 2000 resamples. B, C, D resample villages; A resamples rows (its synthetic rows belong to no village).
