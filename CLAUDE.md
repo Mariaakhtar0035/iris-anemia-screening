@@ -10,9 +10,9 @@ This is a student research project. The goal is a reproducible baseline we can e
 # Ground rules
 
 - Python 3.11 or newer. Use scikit-learn first and PyTorch only when it's needed. Keep the code simple and readable.
-- Never commit raw data. data/, results/, .venv and model weights go in .gitignore. DHS data can't be shared, so the repo stays private.
+- Never commit raw data. data/, results/, .venv and model weights go in .gitignore. DHS data can't be shared, and the repo is public, so no record of any person ever goes in it.
 - Work on the `jaineel` branch only (eyelid work). Survey work lives on `maria-survey` and `maria`. Never push to `main` directly; changes reach `main` only through a reviewed pull request.
-- The GitHub repo is public until the owner makes it private. Before every push, `git ls-files data results graphify-out` must print nothing.
+- The GitHub repo is public (a final deliverable). Before every push, `git ls-files data results graphify-out` must print nothing.
 - Don't download anything from the internet without asking me first. I place raw data in data/raw myself.
 - Never invent column names or variable codes. Inspect the real files and the data dictionary first, then tell me what you found.
 - Set random seeds everywhere. Settings live in configs/*.yaml and not in the code.
