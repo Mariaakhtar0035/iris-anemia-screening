@@ -119,6 +119,27 @@ data/         raw and processed data (never committed)
 results/      one JSON per run (never committed)
 ```
 
+## Proof of concept
+
+Two demos show each side's pipeline and its main pitfall on made-up data. They need no dataset, so anyone can run
+them after `pip install -r requirements.txt`. Settings are in `configs/demo.yaml`.
+
+```bash
+python -m src.demo.eyelid   # about 30 s
+python -m src.demo.survey   # about 20 s
+```
+
+- **Eyelid.** 400 made-up children (anemic = Hb < 11.0 g/dL). Each eyelid photo is paler for lower Hb, with lighting
+  and child-to-child noise. The photos go through the real pipeline: cut-out, 29 color numbers, logistic regression.
+  On clean photos the model scores 0.79 and the "less red" rule 0.74; with 20 tests per 100 children it finds 16 of
+  42 anemic children, where random testing finds 8. Then the anemic photos alone get a mild brightening, the kind of
+  handling trace we found in Ghana. AUROC rises to 0.99, and the step-at-the-cutoff check flags it. On the clean
+  photos it doesn't.
+- **Survey.** 6,000 made-up women in 200 villages, with six answers that shift risk a little (labels drawn to stand in
+  for DHS `v457`). Logistic regression split by village scores 0.57, close to the real 0.58. Then the leak in the
+  published survey model: synthetic patients (SMOTE) made before the train/test split give a random forest 0.81, the
+  paper's number. Made from the training villages only, the same forest gets 0.46, the same as with no SMOTE at all.
+
 ## Getting started
 
 Requires Python 3.11 or newer.
@@ -166,6 +187,7 @@ Every report in `reports/` names the script that wrote it.
 | [docs/paper_section_trace.md](docs/paper_section_trace.md) | the photo-handling trace and the checks that detect it, written as a paper section |
 | [docs/hb_experiments_explained.md](docs/hb_experiments_explained.md) | predicting the Hb number and moving models between sites, for readers new to machine learning |
 | [reports/README.md](reports/README.md) | index of every report, by question |
+| [docs/materials/](docs/materials/README.md) | final deliverables: the one-page summary, the final presentation (PDF), every write-up and key figure |
 | [CHANGELOG.md](CHANGELOG.md) | survey stage numbers and the old file names |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | working rules for changes |
 

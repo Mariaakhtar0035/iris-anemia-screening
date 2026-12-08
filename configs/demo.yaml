@@ -1,0 +1,40 @@
+# Proof-of-concept demos on made-up data: python -m src.demo.eyelid and python -m src.demo.survey.
+# No real photos or survey records go in, so anyone can run them without registering for any dataset.
+seed: 42
+bootstrap:
+  n_resamples: 2000
+  ci: 0.95
+
+eyelid:
+  n_children: 400
+  hb_mean_g_dl: 11.3
+  hb_sd_g_dl: 1.5
+  anemia_cutoff_g_dl: 11.0   # children 6-59 months, the same cutoff as CP-AnemiC
+  image_size_px: [80, 40]     # width, height of each made-up eyelid cut-out
+  person_sd: 0.30             # eyelid paleness differs between children with the same Hb (0-1 pallor scale)
+  lighting_sd: 0.10           # photo-to-photo brightness change (1.0 = no change)
+  white_balance_sd: 0.04      # photo-to-photo color cast, per channel
+  pixel_noise_sd: 0.03
+  handling_gamma: 0.9         # the made-up handling trace: the anemic photos only are brightened by this gamma
+  cv: {n_splits: 5, n_repeats: 5}
+  step_window_g_dl: 2.0       # the step at the cutoff, fit on everyone within 2 g/dL (the window of Stages 33 and 41)
+  tests_per_100: 20
+
+survey:
+  n_villages: 200
+  women_per_village: 30
+  # Labels are drawn directly from the log-odds below; they stand in for DHS v457 (adjusted Hb < 12.0 g/dL, or < 11.0
+  # if pregnant). Effect sizes are made up, chosen to give a weak signal like the real six questions (about 0.58).
+  base_rate: 0.27
+  village_sd: 0.35            # log-odds spread between villages, a shared risk the questions don't see
+  log_odds:
+    pregnant: 0.30
+    modern_contraception: -0.30
+    wealth_per_quintile: -0.08
+    education_per_level: -0.06
+    urban: -0.10
+    age_per_10_years: 0.05
+  cv: {n_splits: 5, n_repeats: 5}
+  smote_k: 5                  # neighbours, as in Chemhaka et al. 2025
+  test_share: 0.20            # their 80/20 split
+  tests_per_100: 20
