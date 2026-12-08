@@ -47,12 +47,6 @@ photo model can be trusted at a new site.
 Collect survey answers, an eyelid photo and a blood test from the same people at one visit; test with clinics in
 different regions; publish both parts as one paper.
 
-### V. Project Materials
-
-Code with 153 automated tests, two runnable demos and full write-ups are at
-https://github.com/Mariaakhtar0035/iris-anemia-screening (questions: open an issue there). No patient photos or survey
-records are shared.
-
 *Anemia: women, hemoglobin below 12.0 g/dL (11.0 if pregnant), adjusted for altitude and smoking; Ghana children,
 below 11.0 g/dL. Research code only; not a medical device.*
 
