@@ -9,7 +9,7 @@ are due 2026-12-10.
 
 | Deliverable | Where | Status |
 |---|---|---|
-| One-page summary of the final presentation | [one_page_summary.md](one_page_summary.md) | draft, follows the final deck; for the team to check |
+| One-page summary of the final presentation | [one_page_summary.pdf](one_page_summary.pdf) (same text: [one_page_summary.md](one_page_summary.md)) | one page, Times New Roman, past-team layout; for the team to check |
 | Public code repository | https://github.com/Mariaakhtar0035/iris-anemia-screening | done |
 | Tests | [tests/](../../tests): 153 unit tests on made-up data, run by CI on every push with `ruff` | done |
 | Proof of concept | `python -m src.demo.eyelid` and `python -m src.demo.survey`: each side's pipeline and its main pitfall on made-up data, no dataset needed ([README](../../README.md#proof-of-concept), [src/demo/](../../src/demo)) | done |
