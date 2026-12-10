@@ -21,6 +21,12 @@ Stage 29, Zimbabwe feature selection from scratch:
   hb_sources         supporting check (Step 8d)
   hb_vs_class        supporting check (Step 8e)
   exploratory        exploratory variants (Step 10)
+  hb_top10           supporting check (Hb ranking on the top 10 questions; reads repeated_cv's cached folds)
+
+Trisha's checks (on the six-question pipeline of Stages 7-8; need build_dataset's tables):
+  funnel             data funnel: women left at each cleaning step, per country
+  within_country     supporting check (bigger models on the 6 questions: overfit test, each country on its own)
+  rules_transfer     supporting check (simple testing rules vs the Zimbabwe model across countries)
 
 Stage 30, each country on its own:
   select_features malawi, screen_features malawi, select_features zambia, screen_features zambia    data
@@ -31,4 +37,7 @@ Stage 30, each country on its own:
 
 Stage 31, village geospatial covariates (Zimbabwe; needs data/raw/dhs/zimbabwe/ZWGC72FL/ZWGC72FL.csv):
   covariates         result (cross-validation only; reads Stage 30's saved predictions)
+
+Comparison with published work (needs the Zimbabwe locked split from select_features):
+  chemhaka_replication  supporting check (Chemhaka et al. 2025: SMOTE before vs after the split; cross-validation only)
 """

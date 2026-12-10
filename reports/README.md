@@ -121,6 +121,7 @@ question's strength on its own). They hold labels and summary statistics only.
 | [zimbabwe_models.md](zimbabwe_models.md) | three ways of choosing questions vs. baselines (cross-validation) |
 | [zimbabwe_final_test.md](zimbabwe_final_test.md) | the one-time locked-test score |
 | [zimbabwe_repeated_cv.md](zimbabwe_repeated_cv.md) | the headline cross-validation numbers, with region baselines |
+| [zimbabwe_hb_top10.md](zimbabwe_hb_top10.md) | the Hb ranking on the top 10 questions: does predicting Hb help on a short list? |
 
 ### 3.4 Is it better for the sickest women?
 

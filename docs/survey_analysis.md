@@ -1,7 +1,7 @@
 # Can routine survey answers flag anemia in women?
 
 *Student research project for RBC Borealis's Let's SOLVE it mentorship program: the DHS survey half. The eyelid-photo
-half lives on the `jaineel` branch. Research code only. This is not a medical device and must not be used to diagnose
+half is in [image_analysis.md](image_analysis.md). Research code only. This is not a medical device and must not be used to diagnose
 anyone.*
 
 > **Key findings at a glance** (AUROC: 0.5 = coin flip, 1.0 = perfect; 95% CIs from 2000 village-bootstrap resamples)
@@ -15,6 +15,8 @@ anyone.*
 > | Is our village split too harsh? | **no.** Holding out women at random instead of whole villages changes AUROC by at most +0.017, in all three countries |
 > | Does each country, trained on its own data, do better? | no: Zimbabwe 0.62, Malawi 0.63, Zambia 0.61 (cross-validation, best model). Base 6 trained on Zimbabwe does as well on Malawi's and Zambia's locked tests as base 6 trained at home |
 > | What would it save a clinic? | little. To still catch 90% of anemic women it saves **8** [2, 11] blood tests per 100 women (17 [11, 28] for moderate or severe) |
+> | Does it pick out the sickest women first? | partly. Testing the top 20% by risk finds **0.38** [0.34, 0.41] of moderate or severe women in Zimbabwe (Malawi 0.42, Zambia 0.37), about twice random (0.20), but about 6 in 10 women below Hb 8 are still missed |
+> | Does the published survey model (Chemhaka et al. [1], AUC 0.815) hold up? | no. Their pipeline as described reproduces **0.813**, but it applies SMOTE before the train/test split; scored on real women the same random forest gets **0.546** [0.528, 0.565], below a province-only rule |
 >
 > **In one line:** the survey answers carry a real but weak signal, it is the same strength in all three countries, and
 > neither the model, the split nor the country is what limits it. The limit is the information in the questions.
@@ -171,6 +173,9 @@ falls. Random testing needs 90 tests per 100 women to catch 90% of cases.
 - **Every method reaches the same ceiling, about 0.60-0.63.**
   - This holds from 6 to 713 questions, for all three selection methods, and for gradient boosting and TabPFN 3.5.
   - The selection winner does not beat base 6 on the locked test: +0.006 [-0.022, +0.036].
+  - Predicting Hb only helps with many questions. On the same 10 questions, the Hb ranking scores 0.598
+    [0.582, 0.613] in cross-validation, slightly below logistic regression on those 10 (-0.012 [-0.022, -0.001]).
+    Report: [zimbabwe_hb_top10.md](../reports/zimbabwe_hb_top10.md).
 - **The Hb ranking is the best survey model.**
   - It gains +0.037 [+0.022, +0.054] over base 6 in 5 x 5 cross-validation.
   - About half of the gain is region. The rest comes from the other questions in a flexible model.
@@ -477,7 +482,7 @@ Full tables: [reports/chemhaka_replication.md](../reports/chemhaka_replication.m
 python3.12 -m venv .venv          # Python 3.11 or newer
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q               # 53 tests, no data needed
+python -m pytest -q               # unit tests on made-up data, no real data needed
 ```
 
 **Data (never committed).** Register with the DHS Program, download the Individual Recode Stata files, and unpack them:
@@ -501,6 +506,8 @@ by accident. To redo a step, delete its `results/*.json` file.
 make test        # unit tests
 make baseline      # about 2 minutes        make transfer    # about 1 minute
 make zimbabwe     # several hours           make countries   # about 1.5 hours
+make severity     # about 4 minutes         make covariates  # a few minutes
+make trisha       # Trisha's checks         make chemhaka    # about 3 minutes
 make all         # everything
 make -n countries  # show what would run, without running it
 ```
@@ -530,15 +537,27 @@ python -m src.survey.blank_sensitivity     # the 70%-blank rule check
 python -m src.survey.hb_sources            # where the Hb ranking gain comes from
 python -m src.survey.hb_vs_class           # Hb ranking vs classifier
 python -m src.survey.exploratory           # exploratory variants (cross-validation only)
+python -m src.survey.hb_top10              # Hb ranking on the top 10 questions (reads repeated_cv's cache)
 
 # Three-country analysis (each country on its own)
 python -m src.survey.select_features malawi && python -m src.survey.screen_features malawi
 python -m src.survey.select_features zambia && python -m src.survey.screen_features zambia
 python -m src.survey.countries             # about 1.5 hours, cached in data/processed/three_country_oof/
 python -m src.survey.countries calibration # only the calibration figure, a few minutes
+python -m src.survey.severity_curve        # AUROC below stricter Hb cutoffs (reads countries' saved predictions)
+python -m src.survey.severity_bands        # AUROC by Hb band and at the extremes
+python -m src.survey.severity_topk         # share of each severity group inside the tested top 20% / 30%
+
+# Trisha's checks (six-question pipeline; after build_dataset)
+python -m src.survey.funnel                # women left at each cleaning step
+python -m src.survey.within_country        # bigger models on the 6 questions: overfit test
+python -m src.survey.rules_transfer        # simple rules vs the Zimbabwe model across countries
 
 # Covariates analysis (village map data, three countries; needs ZWGC72FL, MWGC81FL and ZMGC81FL in data/raw/dhs/<country>/)
 python -m src.survey.covariates            # reads the three-country saved predictions; a few minutes
+
+# Comparison with Chemhaka et al. (needs the Zimbabwe locked split from select_features)
+python -m src.survey.chemhaka_replication  # SMOTE before vs after the split; about 3 minutes
 ```
 
 Every script writes `results/<name>.json` (metrics, config, git commit) and a report in `reports/`.
@@ -555,11 +574,15 @@ as Section 3.
 | `src/survey/train_baselines.py`, `transfer.py` | six-question baselines; transfer and recalibration |
 | `src/survey/select_features.py`, `screen_features.py` | Zimbabwe and three-country analyses: cleaning, locked split, repeat rule (any country) |
 | `src/survey/select_models.py` to `exploratory.py` | Zimbabwe analysis (each file's first lines say what it does and its role) |
+| `src/survey/hb_top10.py` | Zimbabwe: the Hb ranking on the top 10 questions |
 | `src/survey/countries.py` | three-country analysis |
+| `src/survey/severity_curve.py`, `severity_bands.py`, `severity_topk.py` | is it better for the sickest women? (three countries, saved predictions) |
+| `src/survey/funnel.py`, `within_country.py`, `rules_transfer.py` | Trisha's checks: data funnel, overfit test, rules vs models across countries |
 | `src/survey/covariates.py` | covariates analysis: village map data, three countries |
+| `src/survey/chemhaka_replication.py` | comparison with Chemhaka et al. 2025 |
 | `src/common/` | metrics with bootstrap CIs, village and random splits, config loading and results saving, report tables |
 | `configs/default.yaml` | seed and bootstrap settings |
-| `configs/survey.yaml`, `feature_selection.yaml`, `countries.yaml`, `covariates.yaml` | every other setting, cutoff and pre-registered rule |
+| `configs/survey.yaml`, `feature_selection.yaml`, `countries.yaml`, `covariates.yaml`, `hb_top10.yaml`, `chemhaka_replication.yaml` | every other setting, cutoff and pre-registered rule |
 | `tests/` | unit tests on made-up data: metrics, paired differences, splits, cleaning rules, labels, and that locked-test labels never reach training |
 
 ## 9. Glossary

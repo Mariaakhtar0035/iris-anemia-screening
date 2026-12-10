@@ -72,6 +72,7 @@ light, the same camera and a color card in every photo.
 | Can choosing from all 482 questions do better? | a little: the best model scores 0.614 [0.585, 0.643] on Zimbabwe's locked test |
 | Is it better for moderate or severe anemia (Hb < 10.0 g/dL)? | somewhat: 0.684 [0.639, 0.726] on the locked test |
 | What would it save a clinic? | little: 8 [2, 11] blood tests per 100 women while still catching 90% of anemic women |
+| Does it pick out the sickest women first? | partly: testing the top 20% by risk finds 0.38 [0.34, 0.41] of moderate or severe women in Zimbabwe (Malawi 0.42, Zambia 0.37), about twice random, but most women below Hb 8 are still missed |
 | Does the published survey model (Chemhaka et al. [4], AUC 0.815) hold up? | no: their pipeline as described reproduces 0.813, but it applies SMOTE before the train/test split. Scored on real women the same random forest gets **0.546 [0.528, 0.565]**, below a province-only rule |
 
 **Lesson:** the survey signal is real but weak, and the same strength in all three countries. What limits it is the

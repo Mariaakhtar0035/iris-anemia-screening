@@ -68,9 +68,12 @@ $(R)/zimbabwe_hb_vs_class.json: | $(R)/zimbabwe_severity.json $(R)/zimbabwe_fina
 	$(RUN).hb_vs_class
 $(R)/zimbabwe_exploratory.json: | $(R)/zimbabwe_hb_vs_class.json
 	$(RUN).exploratory
+$(R)/zimbabwe_hb_top10.json: | $(R)/zimbabwe_repeated_cv.json
+	$(RUN).hb_top10
 
 zimbabwe: $(R)/zimbabwe_severity.json $(R)/zimbabwe_area_check.json $(R)/zimbabwe_blank_sensitivity.json \
-         $(R)/zimbabwe_hb_sources.json $(R)/zimbabwe_hb_vs_class.json $(R)/zimbabwe_exploratory.json
+         $(R)/zimbabwe_hb_sources.json $(R)/zimbabwe_hb_vs_class.json $(R)/zimbabwe_exploratory.json \
+         $(R)/zimbabwe_hb_top10.json
 
 # Stage 30: Malawi and Zambia cleaned with the Stage 29 rules, then every country on its own
 $(R)/%_inventory.json:

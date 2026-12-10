@@ -20,6 +20,7 @@ the Zimbabwe work; "Stage 30" the three-country work; "Stage 31" the covariates.
 | severity bands | 2026-11-29 | AUROC by separate Hb band, and lowest vs highest 10% / 20% of Hb | 3.4 |
 | severity top-X% | 2026-12-01 | share of each severity group inside the tested top 20% / 30% by risk score | 3.4 |
 | 31 | 2026-11-24 | village geospatial covariates (malaria, bed nets, rainfall, travel time, night lights), Zimbabwe, Malawi and Zambia | 3.7 |
+| Hb ranking, top 10 | 2026-12-01 | the Hb ranking on the 10 questions chosen by importance (the empty cell of the questions x models grid) | 3.3 |
 | Chemhaka replication | 2026-11-29 | the published random forest as described (SMOTE before the split) and done correctly | 3.9 |
 
 ## Old name to new name (file stems; the extension is unchanged)
