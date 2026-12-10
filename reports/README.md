@@ -128,6 +128,8 @@ question's strength on its own). They hold labels and summary statistics only.
 |---|---|
 | [zimbabwe_severity.md](zimbabwe_severity.md) | moderate or severe anemia in Zimbabwe, pre-registered |
 | [severity_curve.md](severity_curve.md) | how well the model picks out women below stricter and stricter Hb cutoffs, three countries |
+| [severity_bands.md](severity_bands.md) | the same, by separate Hb band, and the lowest vs highest 10% / 20% of Hb, three countries |
+| [severity_topk.md](severity_topk.md) | if only the top 20% / 30% by risk are tested, what share of each severity group is in it, three countries |
 
 The other countries' moderate-or-severe results are in [three_country_comparison.md](three_country_comparison.md).
 

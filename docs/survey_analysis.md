@@ -227,6 +227,53 @@ refit. Settings were written in `configs/countries.yaml` before running.
 - Reports: [zimbabwe_severity.md](../reports/zimbabwe_severity.md), [three_country_comparison.md](../reports/three_country_comparison.md),
   [severity_curve.md](../reports/severity_curve.md).
 
+**By separate Hb band, and at the extremes.** The cutoffs above overlap: "below 10" also contains every woman below 8.
+So here each Hb band is its own group, scored against women who are not anemic (Hb ≥ 12.0), and the lowest 10% or 20%
+of Hb are scored against the highest 10% or 20%. Same saved predictions, no model refit, settings written in
+`configs/countries.yaml` before running.
+
+![Severity by band](../reports/figures/severity_bands.png)
+
+| AUROC, Hb ranking (all questions) | 11-12 | 10-11 | 9-10 | 8-9 | < 8 | lowest vs highest 10% | everyone (Hb < 12 vs rest) |
+|---|---|---|---|---|---|---|---|
+| Zimbabwe | 0.603 [0.583, 0.622] | 0.661 [0.634, 0.688] | 0.672 [0.639, 0.704] | 0.725 [0.685, 0.764] | 0.718 [0.674, 0.760] | 0.740 [0.714, 0.767] | 0.640 [0.625, 0.656] |
+| Malawi | 0.623 [0.605, 0.642] | 0.699 [0.672, 0.724] | 0.715 [0.682, 0.749] | 0.675 [0.621, 0.725] | 0.742 [0.696, 0.786] | 0.782 [0.758, 0.804] | 0.660 [0.645, 0.674] |
+| Zambia | 0.608 [0.587, 0.628] | 0.646 [0.620, 0.672] | 0.705 [0.667, 0.743] | 0.673 [0.624, 0.719] | 0.704 [0.650, 0.754] | 0.763 [0.735, 0.788] | 0.637 [0.621, 0.653] |
+
+- **The sickest women are easier to tell apart from healthy ones:** about 0.70-0.74 below Hb 8 vs about 0.60-0.62 for
+  mild anemia (11-12), in all three countries. The rise is mostly between 11-12 and 9-10; below that the CIs overlap.
+- **At the extremes it is clearly better than overall:** the lowest vs highest 10% of Hb scores 0.74-0.78, against
+  0.64-0.66 for everyone. The survey answers separate very low from very high Hb; what they cannot do is sort the many
+  women near the cutoff, which is where most of them are.
+- **Baselines** (same comparisons, in [severity_bands.md](../reports/severity_bands.md)): base 6 logistic regression is
+  lower in every band (for example 0.659 below Hb 8 in Zimbabwe; extremes 0.672-0.728); the region share rule stays
+  near 0.5-0.6.
+
+**Who gets picked first?** AUROC says severe women score higher than healthy ones, but not whether they fall inside a
+limited testing budget. So here the top 20% of women in each country by risk score are tested, and each cell is the
+share of that group who are in the tested 20% (random testing finds 0.20 of every group). Same saved predictions, no
+model refit, settings written in `configs/countries.yaml` before running; full tables, the 30% budget and the baselines
+are in [severity_topk.md](../reports/severity_topk.md).
+
+| Share of the group inside the tested top 20%, Hb ranking (all questions) | moderate or severe (Hb < 10) | severe (Hb < 8) | mild (Hb 11-12) | anyone anemic (Hb < 12) |
+|---|---|---|---|---|
+| Zimbabwe | 0.38 [0.34, 0.41] | 0.40 [0.32, 0.48] | 0.28 [0.26, 0.30] | 0.33 [0.31, 0.34] |
+| Malawi | 0.42 [0.37, 0.46] | 0.43 [0.32, 0.52] | 0.29 [0.27, 0.32] | 0.34 [0.32, 0.36] |
+| Zambia | 0.37 [0.32, 0.42] | 0.38 [0.27, 0.48] | 0.25 [0.23, 0.28] | 0.29 [0.28, 0.31] |
+
+- **Sicker women are picked more often, but not first:** moderate and severe women land in the tested 20% about 37-42%
+  of the time, about twice random. Mild cases land there 25-29%. Still, about 6 in 10 women below Hb 8 are not in the
+  tested group.
+- **Not a clean ranking by severity:** between Hb 8 and 11 the shares do not rise steadily (for example Zambia 8-9 is
+  0.27 and 9-10 is 0.42), and with 82-118 women below Hb 8 per country the CIs are about ±0.10. The reliable
+  pattern is moderate or severe vs mild.
+- **The baselines pick fewer:** base 6 logistic regression finds 0.33 of moderate or severe women in Zimbabwe, the
+  region rule 0.25.
+- **Definition note:** "anyone anemic" here is Hb < 12 for every woman, as in the other severity analyses. The 29%
+  quoted for any anemia in the Zimbabwe-only budget curve ([zimbabwe_hb_vs_class.md](../reports/zimbabwe_hb_vs_class.md))
+  uses DHS's own label (12.0, or 11.0 if pregnant), so the two differ slightly (0.33 vs 0.29 in Zimbabwe). The
+  moderate-or-severe figure is 0.38 in both.
+
 ### 3.5 Does it work in other countries?
 
 #### a) The Zimbabwe model, unchanged, in Malawi and Zambia

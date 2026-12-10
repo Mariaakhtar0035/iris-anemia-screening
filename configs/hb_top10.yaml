@@ -1,0 +1,9 @@
+# Written 2026-12-01 BEFORE running. Fills the one empty cell of the features x models grid (slides): the Hb ranking
+# (gradient boosting regressor predicting adjusted Hb; score = her cutoff minus the prediction) on the 10 questions
+# chosen by importance ranking. Exactly the setup of the other cells: Zimbabwe building villages only (locked test not
+# touched), the Step 8a 5 x 5 village folds, the per-fold top-10 lists already cached (chosen inside each training
+# fold), model settings from configs/feature_selection.yaml (models.hist_gradient_boosting). Village-bootstrap 95% CIs,
+# 2000 resamples. Target: any anemia (v457 1-3: adjusted Hb < 12.0 g/dL, < 11.0 if pregnant).
+# Reported next to (paired, same women): Hb ranking on all questions, and logistic regression on the same top 10.
+model: hb__top_10
+compare_with: [hb__all, lr__top_10, tabpfn__top_10]

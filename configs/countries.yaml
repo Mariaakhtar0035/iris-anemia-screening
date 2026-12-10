@@ -53,3 +53,34 @@ severity_curve:
   min_cases: 30
   split: village
   model: hb_all
+
+# Severity by Hb band and the "extremes" AUROC, written 2026-11-29 BEFORE it was run (follow-up to the severity curve:
+# the cumulative cutoffs above overlap, so each point mixes the sickest women with milder ones). Saved village-split
+# out-of-fold predictions on the building villages only, averaged over the 5 repeats; no model is fit, no locked test.
+# Hb = adjusted Hb (v456 / 10), one cutoff for every woman, pregnant or not.
+#   bands:    AUROC for women IN each non-overlapping band vs women not anemic (Hb >= reference_g_dl).
+#   extremes: AUROC for the lowest X% of Hb vs the highest X% of Hb in each country (the middle is dropped).
+# Models: the Hb ranking on all questions (score = minus predicted Hb), with base 6 logistic regression and the region
+# share rule next to it (both their 'any anemia' predictions; higher = riskier). Dummy = 0.5 by construction.
+# A band is scored only with at least min_cases women in it. Village-bootstrap 95% CIs, 2000 resamples.
+severity_bands:
+  band_edges_g_dl: [0.0, 8.0, 9.0, 10.0, 11.0, 12.0]   # bands < 8, 8-9, 9-10, 10-11, 11-12 (lower edge included)
+  reference_g_dl: 12.0
+  extreme_fractions: [0.10, 0.20]
+  min_cases: 30
+  split: village
+  models:
+    hb_all: {file: hb_all__both, score: minus_predicted_hb, label: "Hb ranking, all questions"}
+    lr_base: {file: lr_base__any, score: probability, label: "base 6, logistic regression"}
+    "place[v024]": {file: "place[v024]__any", score: probability, label: "region share (rule, no model)"}
+
+# Who gets picked first? Written 2026-12-01 BEFORE it was run (follow-up to the severity bands: AUROC says severe women
+# score higher than healthy ones, but not whether they land inside a limited testing budget). For each budget, test the
+# top X% of women in a country by risk score and report what share of each severity group is in that top X%. Same saved
+# village-split out-of-fold predictions as severity_bands (building villages only, averaged over the 5 repeats): no model
+# is fit, no locked test. Groups: anyone anemic (Hb < reference_g_dl), moderate or severe (Hb < moderate_below_g_dl) and
+# each Hb band. Bands, reference, models, split and min_cases are taken from severity_bands above. Random testing finds
+# exactly X% of any group (the dummy). Village-bootstrap 95% CIs, 2000 resamples.
+severity_topk:
+  budgets: [0.20, 0.30]        # share of women tested; 0.20 is the clinic example in the slides, 0.30 the project rule
+  moderate_below_g_dl: 10.0    # moderate or severe = adjusted Hb < 10.0 g/dL (as in the severity analysis)

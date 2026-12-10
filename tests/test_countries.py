@@ -98,3 +98,34 @@ def test_severity_curve_perfect_score_and_too_few_cases():
     for r in rows[:2]:                      # lower true Hb = higher score: perfect separation at every cutoff
         assert r["vs_rest"]["estimate"] == r["vs_not_anemic"]["estimate"] == 1.0
     assert rows[2]["cases"] < 30 and rows[2]["vs_rest"] is None   # too few cases: no point drawn
+
+
+def test_severity_bands_do_not_overlap_and_extremes_are_the_tails():
+    """Every woman is in at most one band or the reference group; with the last edge equal to the reference, in
+    exactly one. The extremes are the lowest and highest tails."""
+    from src.survey.severity_bands import band_masks, extreme_masks
+
+    hb = np.array([6.5, 8.0, 8.9, 9.0, 10.5, 11.99, 12.0, 13.4, 15.0, 7.9])
+    bands, ref = band_masks(hb, [0.0, 8.0, 9.0, 10.0, 11.0, 12.0], 12.0)
+    stacked = np.vstack([m for _, _, m in bands] + [ref]).astype(int)
+    assert (stacked.sum(0) == 1).all()
+    assert [int(m.sum()) for _, _, m in bands] == [2, 2, 1, 1, 1] and ref.sum() == 3
+    low, high = extreme_masks(hb, 0.2)
+    assert set(hb[low]) == {6.5, 7.9} and set(hb[high]) == {13.4, 15.0}
+
+
+def test_severity_topk_groups_and_share_found_on_made_up_women():
+    """Groups follow the config (any anemia, moderate or severe, the bands). With a perfect score (lower Hb = higher
+    risk) and a 20% budget (2 of 10 women), both women below Hb 8 are inside the tested group and no mild woman is."""
+    from src.survey.severity_topk import group_masks, share_found
+
+    hb = np.array([6.5, 8.0, 8.9, 9.0, 10.5, 11.99, 12.0, 13.4, 15.0, 7.9])
+    sb = {"band_edges_g_dl": [0.0, 8.0, 9.0, 10.0, 11.0, 12.0], "reference_g_dl": 12.0}
+    g = group_masks(hb, sb, 10.0)
+    assert list(g)[:2] == ["any anemia (Hb < 12)", "moderate or severe (Hb < 10)"]
+    assert int(g["any anemia (Hb < 12)"].sum()) == 7 and int(g["moderate or severe (Hb < 10)"].sum()) == 5
+    assert int(g["Hb < 8"].sum()) == 2 and int(g["Hb 11-12"].sum()) == 1
+    score, villages, boot = -hb, np.arange(10) % 5, {"n_resamples": 50, "ci": 0.95}
+    assert share_found(g["Hb < 8"], score, 0.20, villages, boot, 0)["estimate"] == 1.0
+    assert share_found(g["Hb 11-12"], score, 0.20, villages, boot, 0)["estimate"] == 0.0
+    assert share_found(g["any anemia (Hb < 12)"], score, 1.0, villages, boot, 0)["estimate"] == 1.0   # test everyone

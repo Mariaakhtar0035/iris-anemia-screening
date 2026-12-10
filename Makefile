@@ -9,7 +9,7 @@
 #   make transfer      Stage 8  (README 3.5a)
 #   make zimbabwe     Stage 29 (README 3.1, 3.3, 3.4, 3.7); Step 8a takes several hours, Step 7 needs TABPFN_TOKEN
 #   make countries     Stage 30 (README 3.1, 3.4-3.6); about 1.5 hours
-#   make severity    severity curve from the saved Stage 30 predictions (README 3.4); a few minutes
+#   make severity    severity curve, Hb bands and who-gets-picked-first from the saved Stage 30 predictions (README 3.4); a few minutes
 #   make trisha      Trisha's checks: data funnel, within-country overfit test, rules vs models (README 1, 3.5d, 3.7)
 #   make covariates     village covariates, Zimbabwe (needs ZWGC72FL in data/raw); reads Stage 30 predictions
 #   make chemhaka    replication of Chemhaka et al. 2025 (README 3.9); a few minutes
@@ -86,7 +86,13 @@ countries: $(R)/three_country_comparison.json
 $(R)/severity_curve.json: | $(R)/three_country_comparison.json
 	$(RUN).severity_curve
 
-severity: $(R)/severity_curve.json
+$(R)/severity_bands.json: | $(R)/three_country_comparison.json
+	$(RUN).severity_bands
+
+$(R)/severity_topk.json: | $(R)/three_country_comparison.json
+	$(RUN).severity_topk
+
+severity: $(R)/severity_curve.json $(R)/severity_bands.json $(R)/severity_topk.json
 
 # Trisha's checks (2026-10-26/27), on the 6-question pipeline of Stages 7-8
 $(R)/funnel.csv: | data/processed/zimbabwe.parquet

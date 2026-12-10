@@ -17,6 +17,8 @@ the Zimbabwe work; "Stage 30" the three-country work; "Stage 31" the covariates.
 | Trisha | 2026-10-26/27 | data funnel; within-country overfit test; rules vs models across countries | 1, 3.5d, 3.7 |
 | 30 | 2026-11-23/24 | Malawi and Zambia cleaning; each country on its own; random vs village split; calibration | 3.1, 3.4, 3.5b-c, 3.6 |
 | severity curve | 2026-11-24 | AUROC against stricter and stricter Hb cutoffs | 3.4 |
+| severity bands | 2026-11-29 | AUROC by separate Hb band, and lowest vs highest 10% / 20% of Hb | 3.4 |
+| severity top-X% | 2026-12-01 | share of each severity group inside the tested top 20% / 30% by risk score | 3.4 |
 | 31 | 2026-11-24 | village geospatial covariates (malaria, bed nets, rainfall, travel time, night lights), Zimbabwe, Malawi and Zambia | 3.7 |
 | Chemhaka replication | 2026-11-29 | the published random forest as described (SMOTE before the split) and done correctly | 3.9 |
 
